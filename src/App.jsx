@@ -2,11 +2,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState, useEffect } from "react";
 
 const menuOptions = [
-  { piatto: "Trofie al Pesto", dessert: "La tua patong" },
-  { piatto: "Trofie zucchine e gamberetti", dessert: "La tua patong" },
-  { piatto: "Tagliatelle funghi e salsiccia", dessert: "La tua patong" },
-  { piatto: "Spaghetti e pomodorini", dessert: "La tua patong" },
-  { piatto: "Insalata e hamburger", dessert: "La tua seconda patong" }
+  {antipasto :"Mozzarella e bruschette con pomodorini", 
+   piatto: "Trofie al Pesto"
+  },
+
 ];
 
 const cardColors = [
@@ -88,7 +87,7 @@ function MenuCena() {
             </h2>
             <p className="lead">
               Benvenuto/a nella sezione Menu (la mia preferita)! <br />
-              Scegli cosa mangiare stasera a cena e lasciati ispirare dai piatti.
+              Scegli cosa mangiare oggi a pranzo e lasciati ispirare dai piatti.
             </p>
           </div>
         )}
@@ -104,8 +103,8 @@ function MenuCena() {
                 color: "white"
               }}
             >
-              <h1 className="display-4 fw-bold mb-2">🍽️ Menu Cena</h1>
-              <p className="lead">Scegli il tuo piatto per la serata</p>
+              <h1 className="display-4 fw-bold mb-2">🍽️ Menu Pranzo Domenicale By MonteFierro Resturant</h1>
+              <p className="lead">Scegli il tuo piatto(Non ne hai tante di scelte)</p>
             </div>
 
             <div className="row justify-content-center g-4">
@@ -141,9 +140,14 @@ function MenuCena() {
                             transform: isHovered || isActive ? "scale(1.1)" : "scale(1)"
                           }}
                         >
-                          {option.piatto}
+                        <h2 className='text-danger'>Antipasto</h2>
+                        <p>{option.antipasto}</p>
+
+                          <h2 className="mb-3 text-danger">Primo piatto</h2>
+                          <p className='text-success'>{option.piatto}</p>
                         </h5>
-                        <p className="mb-3">Dessert: {option.dessert}</p>
+                      
+
                         <button
                           className={`btn w-100 ${isActive ? "btn-success" : "btn-outline-light"}`}
                         >
@@ -161,8 +165,8 @@ function MenuCena() {
                 <div className="col-md-6">
                   <div className="alert alert-success text-center shadow">
                     🎉 Ottima scelta, {userName}!<br />
-                    Piatto: <strong>{menuOptions[selected].piatto}</strong><br />
-                    Dessert: <strong>{menuOptions[selected].dessert}</strong>
+                    Antipasto: <strong>{menuOptions[selected].antipasto}</strong><br />
+                    Primo Piatto: <strong>{menuOptions[selected].piatto}</strong>
                   </div>
                 </div>
               </div>
